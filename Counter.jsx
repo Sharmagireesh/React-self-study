@@ -1,19 +1,32 @@
-import { useContext, useState } from "react";
-import { CounterContext } from "../App";
-
-function Counter(){
-
-    const {count,setCount}= useContext(CounterContext);
+import { useReducer } from 'react';
 
 
+function reducer( state , action){
+  console.log('state',state);
+  console.log('action',action);
 
-    return (
-        <>
-        <h1> Count : {count}</h1>
-        <button onClick={() => setCount(count=> count+1)} > Increment</button>
-        <button onClick={() => setCount(count=> count-1)} > Decrement</button>
-        </>
-    )
+  switch (action.type){
+    case 'INCREMENT':
+      return state + 1;
+      default:
+        return state;
+  }
+
 }
+export default function Counter(){
+ //const [count, setCount] = useState(0)
+  const [state, dispatch] = useReducer(reducer,0);
 
-export default Counter;
+  return (
+    <>
+      {/* <button
+          type="button"
+          className="counter"
+          onClick={() => setCount((count) => count + 1)}
+        >
+          Count is {count}
+        </button> */}
+        <button onClick={() => dispatch ({type: 'INCREMENT'})}> count is {state}</button>
+    </>
+  );
+}
